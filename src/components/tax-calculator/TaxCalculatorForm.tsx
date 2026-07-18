@@ -6,7 +6,14 @@ import { IncomeFrequencySelector } from "@/components/tax-calculator/IncomeFrequ
 
 import type { PayFrequency } from "@/types/tax";
 
+import { calculateAnnualIncome } from "@/lib/tax-calculator";
+
+
+
 export function TaxCalculatorForm() {
+
+    const [annualIncome, setAnnualIncome] = useState<number | null>(null);
+
     const [income, setIncome] = useState("");
     const [frequency, setFrequency] = useState<PayFrequency>("annually");
 
@@ -21,10 +28,14 @@ export function TaxCalculatorForm() {
 
         if(!income || incomeAmount <= 0) {
             setSubmittedIncome(null);
+            setSubmittedFrequency(null);
+            setAnnualIncome(null);
             return;
         }
 
         setSubmittedIncome(incomeAmount);
+        setSubmittedFrequency(frequency);
+        setAnnualIncome(calculateAnnualIncome(incomeAmount, frequency));
     }
 
     return (
@@ -74,6 +85,19 @@ export function TaxCalculatorForm() {
                     Calculate Tax
                 </button>
             </form>
+
+            {annualIncome !== null && (
+                <div className="mt-4 p-4 bg-gray-100 border border-gray-300 rounded">
+                    <p className="text-sm text-zinc-600">Your annual income is:</p>
+                    <p className="text-lg font-semibold">
+                        SBD{" "}
+                        {annualIncome.toLocaleString("en-SB", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                        })}
+                    </p>
+                </div>
+            )}
 
             {submitted !== null && (
                 <div className="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
