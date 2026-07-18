@@ -1,0 +1,1 @@
+export type PayFrequency = "weekly" | "fortnightly" | "monthly" | "quarterly" | "annually";
