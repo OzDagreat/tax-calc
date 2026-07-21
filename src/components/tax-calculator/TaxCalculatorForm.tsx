@@ -41,7 +41,7 @@ export function TaxCalculatorForm() {
     return (
         <section className="w-full max-w-md mx-auto p-4 bg-white rounded shadow">
             <div className="mb-4">
-                <h2 className="text-2xl font-bold">Tax Calculator</h2>
+                <h2 className="text-2xl font-bold text-zinc-600">Tax Calculator</h2>
 
                 <p className="text-gray-600">Enter your income to calculate the tax.</p>
             </div>
@@ -89,7 +89,7 @@ export function TaxCalculatorForm() {
             {annualIncome !== null && (
                 <div className="mt-4 p-4 bg-gray-100 border border-gray-300 rounded">
                     <p className="text-sm text-zinc-600">Your annual income is:</p>
-                    <p className="text-lg font-semibold">
+                    <p className="text-lg font-semibold text-zinc-600">
                         SBD{" "}
                         {annualIncome.toLocaleString("en-SB", {
                             minimumFractionDigits: 2,
